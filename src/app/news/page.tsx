@@ -60,44 +60,22 @@ export default function NewsPage() {
                         </div>
 
                         <div className="grid gap-5">
-                            {visiblePosts.filter((post) => post.date.startsWith(year)).map((post) => {
-                                const isEvent = post.slug === 'hankookji-building-score-ranking-2026'
-                                const isRelease = post.slug === 'hankookji-official-release-2026'
-
-                                return (
-                                    <Link key={post.slug} href={`/news/${post.slug}`} className="group block rounded-[26px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#0c7a90]">
-                                        <article className={[
-                                            'flex h-full items-start justify-between gap-5 rounded-[26px] border-2 bg-white p-6 shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-xl md:p-8',
-                                            isEvent ? 'border-[#0c7a90] shadow-[#0c7a90]/10' : isRelease ? 'border-[#d6a52e] shadow-[#d6a52e]/10' : 'border-[#dce5ed] group-hover:border-[#0c7a90]/45',
-                                        ].join(' ')}>
-                                            <div className="min-w-0">
-                                                <div className="flex flex-wrap items-center gap-3">
-                                                    {(isEvent || isRelease) && (
-                                                        <span className={[
-                                                            'rounded-full px-3 py-1 text-xs font-black tracking-wide',
-                                                            isEvent ? 'bg-[#dff7fa] text-[#08677a]' : 'bg-[#fff1c8] text-[#79530b]',
-                                                        ].join(' ')}>
-                                                            {isEvent ? (
-                                                                <TranslatedText ko="이벤트" en="EVENT" ja="イベント" />
-                                                            ) : (
-                                                                <TranslatedText ko="정식 출시" en="OFFICIAL RELEASE" ja="正式リリース" />
-                                                            )}
-                                                        </span>
-                                                    )}
-                                                    <p className="text-sm font-bold tracking-wide text-[#64748b]">{post.date} · {post.author}</p>
-                                                </div>
-                                                <h2 className="balanced-copy mt-3 text-2xl font-black leading-tight tracking-tight md:text-3xl">
-                                                    <TranslatedText ko={cleanTitle(post.title)} en={cleanTitle(post.titleEn)} ja={cleanTitle(post.titleJa)} />
-                                                </h2>
-                                                <p className="game-readable mt-3 max-w-3xl text-sm font-semibold leading-relaxed text-[#526071] md:text-base">
-                                                    <TranslatedText ko={post.summary} en={post.summaryEn} ja={post.summaryJa} />
-                                                </p>
-                                            </div>
-                                            <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#eef5f7] text-xl font-bold text-[#0c7a90] transition-colors group-hover:bg-[#0c7a90] group-hover:text-white">↗</span>
-                                        </article>
-                                    </Link>
-                                )
-                            })}
+                            {visiblePosts.filter((post) => post.date.startsWith(year)).map((post) => (
+                                <Link key={post.slug} href={`/news/${post.slug}`} className="group block rounded-[26px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#0c7a90]">
+                                    <article className="flex h-full items-start justify-between gap-5 rounded-[26px] border-2 border-[#dce5ed] bg-white p-6 shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:border-[#0c7a90]/45 group-hover:shadow-xl md:p-8">
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-bold tracking-wide text-[#64748b]">{post.date} · {post.author}</p>
+                                            <h2 className="balanced-copy mt-3 text-2xl font-black leading-tight tracking-tight md:text-3xl">
+                                                <TranslatedText ko={cleanTitle(post.title)} en={cleanTitle(post.titleEn)} ja={cleanTitle(post.titleJa)} />
+                                            </h2>
+                                            <p className="game-readable mt-3 max-w-3xl text-sm font-semibold leading-relaxed text-[#526071] md:text-base">
+                                                <TranslatedText ko={post.summary} en={post.summaryEn} ja={post.summaryJa} />
+                                            </p>
+                                        </div>
+                                        <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#eef5f7] text-xl font-bold text-[#0c7a90] transition-colors group-hover:bg-[#0c7a90] group-hover:text-white">↗</span>
+                                    </article>
+                                </Link>
+                            ))}
                         </div>
                     </section>
                 ))}
