@@ -5,6 +5,7 @@ import { emergencyNotice20250909 } from './emergency-notice-2025-09-09';
 import { eventEndNotice20251107 } from './event-end-notice-2025-11-07';
 import { hangukjiBetaEvent } from './hangukji-beta-event';
 import { locationBasedServiceTerms } from './location-based-service-terms';
+import { officialRelease2026 } from './official-release-2026';
 import { operationPolicy } from './operation-policy';
 import { privacyPolicy } from './privacy-policy';
 import { termsOfService } from './terms-of-service';
@@ -13,6 +14,7 @@ import { winnerAnnouncement20251109 } from './winner-announcement-2025-11-09';
 
 export const allNewsPosts = [
   buildingScoreRanking2026,
+  officialRelease2026,
   winnerAnnouncement20251109,
   eventEndNotice20251107,
   unPeaceFestival20251025,
