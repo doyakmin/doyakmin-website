@@ -1,8 +1,8 @@
 export const buildingScoreRanking2026 = {
   slug: 'hankookji-building-score-ranking-2026',
-  title: '한국지 건물 점수 랭킹전',
-  titleEn: 'Hankookji Building Score Ranking Event',
-  titleJa: 'ハングクジ 建物スコアランキングイベント',
+  title: '한국지 26년 12월 정식 출시 이벤트 안내',
+  titleEn: 'Hankookji December 2026 Official Launch Event',
+  titleJa: 'ハングクジ 2026年12月正式リリースイベントのお知らせ',
   date: '2026-12-06',
   author: '(주)도약민',
   summary: '12월 20일 23:59(한국시간)까지 건물 점수를 높이고 랭킹전에 참여하세요. 최종 순위에 따라 경품을 드립니다.',
