@@ -73,6 +73,42 @@ html[data-lang="ja"] body {
   background: rgba(183, 255, 42, 0.35);
 }
 
+@media (pointer: fine) {
+  html.brand-cursor-active,
+  html.brand-cursor-active * {
+    cursor: none !important;
+  }
+
+  html.brand-cursor-active input,
+  html.brand-cursor-active textarea,
+  html.brand-cursor-active [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+.brand-cursor-icon {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  background: url('/image/hangukji/star-cursor.svg') center / contain no-repeat;
+  transform: translate(-15%, -15%);
+  transform-origin: 15% 15%;
+  transition: filter 120ms ease, scale 120ms ease;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+
+.brand-cursor-icon.brand-cursor-hover {
+  scale: 1.1;
+  filter: drop-shadow(0 0 7px rgba(183, 255, 42, 0.9));
+}
+
+.brand-cursor-icon.brand-cursor-pressed {
+  scale: 0.92;
+}
+
 @layer components {
   .game-shell {
     background:

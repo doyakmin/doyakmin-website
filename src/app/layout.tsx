@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import GlobalNavigation from "@/components/gnb";
 import Footer from "@/components/footer";
 import EventPopupModal from "@/components/event_popup_modal";
+import BrandCursor from "@/components/brand_cursor";
 import { absoluteUrl, createSeoMetadata, defaultOgImage, siteName, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="pb-24 pt-14 md:pb-0">{children}</div>
         <Footer />
         <EventPopupModal isEnabled={isEventPopupEnabled} />
+        <BrandCursor />
       </body>
     </html>
   );
