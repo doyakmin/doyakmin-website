@@ -38,13 +38,16 @@ export default function HeroLogo3D() {
                 setInteracted(true)
             }
         }
+        const handlePointerDown = () => setInteracted(true)
         viewer.addEventListener('load', handleLoad)
         viewer.addEventListener('error', handleError)
         viewer.addEventListener('camera-change', handleCameraChange)
+        viewer.addEventListener('pointerdown', handlePointerDown)
         return () => {
             viewer.removeEventListener('load', handleLoad)
             viewer.removeEventListener('error', handleError)
             viewer.removeEventListener('camera-change', handleCameraChange)
+            viewer.removeEventListener('pointerdown', handlePointerDown)
         }
     }, [viewerReady])
 
