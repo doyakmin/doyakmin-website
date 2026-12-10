@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 140 140">
   <g transform="rotate(135 70 70)" stroke-linejoin="round" stroke-linecap="round">
     <path d="M70 6 Q75 6 78 12 L90 35 L116 39 Q125 41 120 51 L102 70 L105 96 Q106 105 97 103 L70 91 L43 103 Q34 105 35 96 L38 70 L20 51 Q15 41 24 39 L50 35 L62 12 Q65 6 70 6Z" fill="#77F889" stroke="#00541E" stroke-width="10"/>
-    <path d="M69 31 L62 86 L78 86Z" fill="#DDF5EE" stroke="#075B79" stroke-width="2"/>
-    <path d="M69 31 L70 86 L78 86Z" fill="#4C92CE"/>
-    <path d="M62 86 L78 86 L81 91 L59 91Z" fill="#E6F3EE" stroke="#075B79" stroke-width="2"/>
     <path d="M56 113 Q52 113 55 120 L66 136 Q70 142 74 136 L85 120 Q88 113 84 113Z" fill="#00541E"/>
   </g>
 </svg>
