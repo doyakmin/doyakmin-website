@@ -30,7 +30,7 @@ export default function HeroLogo3D() {
     }, [viewerReady])
 
     return (
-        <div className="relative aspect-[1000/580] w-[92%] max-w-[620px] md:w-full">
+        <div className="relative aspect-square w-full max-w-[720px]">
             {viewerReady && createElement('model-viewer', {
                 ref: viewerRef,
                 src: '/models/hankookji-logo.glb',
@@ -40,8 +40,9 @@ export default function HeroLogo3D() {
                 'disable-zoom': '',
                 'touch-action': 'pan-y',
                 'interaction-prompt': 'none',
-                'camera-orbit': '0deg 90deg 65%',
-                'min-camera-orbit': 'auto auto 65%',
+                'camera-orbit': '0deg 90deg 110%',
+                'min-camera-orbit': 'auto auto 110%',
+                'max-camera-orbit': 'auto auto 110%',
                 'min-field-of-view': '30deg',
                 'shadow-intensity': '0.7',
                 style: { width: '100%', height: '100%', background: 'transparent' },
@@ -51,7 +52,7 @@ export default function HeroLogo3D() {
                     src="/image/hangukji/logo.png"
                     alt="한국지 로고"
                     fill
-                    sizes="(max-width: 1024px) 92vw, 620px"
+                    sizes="(max-width: 1024px) 100vw, 720px"
                     className="pointer-events-none object-contain drop-shadow-[0_14px_0_rgba(0,0,0,0.24)] md:drop-shadow-[0_18px_0_rgba(0,0,0,0.28)]"
                     priority
                 />
