@@ -109,6 +109,34 @@ html[data-lang="ja"] body {
   scale: 0.92;
 }
 
+@keyframes logo-gesture-demo {
+  0%, 100% { transform: perspective(1200px) rotateY(0deg); }
+  28% { transform: perspective(1200px) rotateY(-9deg); }
+  65% { transform: perspective(1200px) rotateY(9deg); }
+}
+
+@keyframes logo-gesture-arrow {
+  0%, 100% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+
+.logo-gesture-demo {
+  animation: logo-gesture-demo 2.1s ease-in-out 0.4s 1;
+}
+
+.logo-gesture-arrow {
+  display: inline-block;
+  animation: logo-gesture-arrow 1.2s ease-in-out infinite;
+}
+
+.logo-gesture-callout span {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-gesture-demo, .logo-gesture-arrow { animation: none; }
+}
+
 @layer components {
   .game-shell {
     background:

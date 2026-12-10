@@ -63,6 +63,7 @@ export default function HeroLogo3D() {
                 'min-field-of-view': '30deg',
                 'max-field-of-view': '30deg',
                 'shadow-intensity': '0.7',
+                class: loaded && !interacted ? 'logo-gesture-demo' : '',
                 style: { width: '100%', height: '100%', background: 'transparent' },
             })}
             {!loaded && (
@@ -76,8 +77,8 @@ export default function HeroLogo3D() {
                 />
             )}
             {loaded && !interacted && (
-                <div aria-hidden="true" className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[#b7ff2a]/65 bg-[#07111f]/85 px-4 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-sm sm:text-sm">
-                    <span className="text-lg leading-none text-[#b7ff2a]">↔</span>
+                <div aria-hidden="true" className="logo-gesture-callout pointer-events-none absolute bottom-[17%] left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[#b7ff2a]/80 bg-[#07111f]/95 px-5 py-2.5 text-sm font-bold text-white shadow-lg backdrop-blur-sm sm:bottom-[22%] sm:text-base">
+                    <span className="logo-gesture-arrow text-lg leading-none text-[#b7ff2a]">↔</span>
                     <TranslatedText ko="로고를 움직여보세요" en="Move the logo" ja="ロゴを動かしてみよう" />
                 </div>
             )}
