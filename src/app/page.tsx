@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import AppDownloadButtons from '@/components/app_download_buttons'
+import HeroLogo3D from '@/components/hero_logo_3d'
 import TranslatedText from '@/components/translated_text'
 
 const stats = [
@@ -93,15 +94,7 @@ export default function Home() {
                     </div>
 
                     <div className="relative flex items-center justify-center py-4 md:py-0">
-                        <Image
-                            src="/image/hangukji/logo.png"
-                            alt="한국지 로고"
-                            width={1000}
-                            height={260}
-                            sizes="(max-width: 1024px) 92vw, 620px"
-                            className="h-auto w-[92%] max-w-[620px] object-contain drop-shadow-[0_14px_0_rgba(0,0,0,0.24)] md:w-full md:drop-shadow-[0_18px_0_rgba(0,0,0,0.28)]"
-                            priority
-                        />
+                        <HeroLogo3D />
                     </div>
                 </div>
             </section>
