@@ -30,16 +30,19 @@ export default function HeroLogo3D() {
     }, [viewerReady])
 
     return (
-        <div className="relative aspect-[1000/420] w-[92%] max-w-[620px] md:w-full">
+        <div className="relative aspect-[1000/580] w-[92%] max-w-[620px] md:w-full">
             {viewerReady && createElement('model-viewer', {
                 ref: viewerRef,
                 src: '/models/hankookji-logo.glb',
                 alt: '마우스나 손가락으로 돌려볼 수 있는 한국지 3D 로고',
                 'camera-controls': '',
                 'disable-pan': '',
+                'disable-zoom': '',
                 'touch-action': 'pan-y',
                 'interaction-prompt': 'none',
-                'camera-orbit': '0deg 90deg 50%',
+                'camera-orbit': '0deg 90deg 65%',
+                'min-camera-orbit': 'auto auto 65%',
+                'min-field-of-view': '30deg',
                 'shadow-intensity': '0.7',
                 style: { width: '100%', height: '100%', background: 'transparent' },
             })}
