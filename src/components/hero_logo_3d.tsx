@@ -2,10 +2,12 @@
 
 import { createElement, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import TranslatedText from '@/components/translated_text'
 
 export default function HeroLogo3D() {
     const [viewerReady, setViewerReady] = useState(false)
     const [loaded, setLoaded] = useState(false)
+    const [interacted, setInteracted] = useState(false)
     const viewerRef = useRef<HTMLElement | null>(null)
 
     useEffect(() => {
@@ -31,11 +33,18 @@ export default function HeroLogo3D() {
             setLoaded(true)
         }
         const handleError = () => setLoaded(false)
+        const handleCameraChange = (event: Event) => {
+            if ((event as CustomEvent<{ source: string }>).detail?.source === 'user-interaction') {
+                setInteracted(true)
+            }
+        }
         viewer.addEventListener('load', handleLoad)
         viewer.addEventListener('error', handleError)
+        viewer.addEventListener('camera-change', handleCameraChange)
         return () => {
             viewer.removeEventListener('load', handleLoad)
             viewer.removeEventListener('error', handleError)
+            viewer.removeEventListener('camera-change', handleCameraChange)
         }
     }, [viewerReady])
 
@@ -65,6 +74,12 @@ export default function HeroLogo3D() {
                     className="pointer-events-none object-contain drop-shadow-[0_14px_0_rgba(0,0,0,0.24)] md:drop-shadow-[0_18px_0_rgba(0,0,0,0.28)]"
                     priority
                 />
+            )}
+            {loaded && !interacted && (
+                <div aria-hidden="true" className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[#b7ff2a]/65 bg-[#07111f]/85 px-4 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-sm sm:text-sm">
+                    <span className="text-lg leading-none text-[#b7ff2a]">↔</span>
+                    <TranslatedText ko="로고를 움직여보세요" en="Move the logo" ja="ロゴを動かしてみよう" />
+                </div>
             )}
         </div>
     )
