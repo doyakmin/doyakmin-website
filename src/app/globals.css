@@ -110,9 +110,9 @@ html[data-lang="ja"] body {
 }
 
 @keyframes logo-gesture-demo {
-  0%, 100% { transform: perspective(1200px) rotateY(0deg); }
-  28% { transform: perspective(1200px) rotateY(-9deg); }
-  65% { transform: perspective(1200px) rotateY(9deg); }
+  0%, 12%, 48%, 100% { transform: perspective(1200px) rotateY(0deg); }
+  22% { transform: perspective(1200px) rotateY(-8deg); }
+  36% { transform: perspective(1200px) rotateY(8deg); }
 }
 
 @keyframes logo-gesture-arrow {
@@ -121,7 +121,7 @@ html[data-lang="ja"] body {
 }
 
 .logo-gesture-demo {
-  animation: logo-gesture-demo 2.1s ease-in-out 0.4s 1;
+  animation: logo-gesture-demo 4.8s ease-in-out 0.4s infinite;
 }
 
 .logo-gesture-arrow {
