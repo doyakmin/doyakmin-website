@@ -19,7 +19,17 @@ export default function HeroLogo3D() {
     useEffect(() => {
         const viewer = viewerRef.current
         if (!viewer) return
-        const handleLoad = () => setLoaded(true)
+        const handleLoad = () => {
+            const modelViewer = viewer as HTMLElement & {
+                getCameraOrbit: () => { radius: number }
+                minCameraOrbit: string
+                maxCameraOrbit: string
+            }
+            const radius = modelViewer.getCameraOrbit().radius
+            modelViewer.minCameraOrbit = `auto auto ${radius}m`
+            modelViewer.maxCameraOrbit = `auto auto ${radius * 2}m`
+            setLoaded(true)
+        }
         const handleError = () => setLoaded(false)
         viewer.addEventListener('load', handleLoad)
         viewer.addEventListener('error', handleError)
@@ -37,13 +47,12 @@ export default function HeroLogo3D() {
                 alt: '마우스나 손가락으로 돌려볼 수 있는 한국지 3D 로고',
                 'camera-controls': '',
                 'disable-pan': '',
-                'disable-zoom': '',
                 'touch-action': 'pan-y',
                 'interaction-prompt': 'none',
                 'camera-orbit': '0deg 90deg 110%',
-                'min-camera-orbit': 'auto auto 110%',
-                'max-camera-orbit': 'auto auto 110%',
+                'field-of-view': '30deg',
                 'min-field-of-view': '30deg',
+                'max-field-of-view': '30deg',
                 'shadow-intensity': '0.7',
                 style: { width: '100%', height: '100%', background: 'transparent' },
             })}
