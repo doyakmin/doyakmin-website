@@ -10,6 +10,9 @@ export const metadata: Metadata = {
 };
 
 const purposes = [
+  ["iPhone에서 Apple로 로그인", "선택한 Apple 계정의 인증 정보를 검증하고 사용자 식별자를 해시한 값으로 게임 기록을 연결하거나 복구합니다. 연결한 계정을 게임 안에서 삭제할 때는 재인증 코드와 토큰을 Apple 로그인 권한 철회에 사용하고 게임 저장 데이터에 남기지 않습니다."],
+  ["iPhone에서의 구입과 Game Center", "구입을 확인하고 지급·복원·환불을 처리하기 위해 App Store가 서명한 거래 정보와 게임 계정에 연결된 구매 식별자를 이용합니다. Game Center 기록 전송에 동의하면 달성 업적과 최고 공격력을 현재 Game Center 프로필로 전송합니다. 전송을 끄면 이후 기록 전송이 중단됩니다."],
+  ["선택적 게임 이용 분석", "성인이 게임 이용 분석에 동의한 경우 앱 인스턴스 식별자, 기기 정보, 실행·진행 및 구매 이벤트를 Firebase Analytics로 전송해 이용 통계를 분석합니다. 동의하지 않아도 플레이할 수 있으며 설정의 계정 메뉴에서 변경할 수 있습니다."],
   ["게임 접속과 저장", "게임·설치 식별자, 닉네임, 프로필, 장비와 재화, 성장·전투·보상 기록 및 처리 시각을 이용해 계정을 구분하고 진행 상황을 저장합니다."],
   ["선택한 Google 계정 연결", "로그인 토큰으로 본인을 확인하고 Google 계정 식별자의 해시값으로 연결 및 복구를 처리합니다. 연결하지 않아도 게스트로 플레이할 수 있지만 기기를 바꾸거나 앱을 지우면 복구가 어려울 수 있습니다."],
   ["채팅 연령 확인", "전체·클랜 채팅은 만 14세 이상만 이용할 수 있습니다. 입력한 생년월일은 기기에서 연령을 계산할 때만 사용합니다. 서버에는 생년월일을 보내지 않고 계정별 채팅 가능 연령 해당 여부만 저장합니다. 입력을 거부해도 채팅 외 기능을 이용할 수 있습니다. 연령 정보가 잘못된 경우 고객지원으로 정정을 요청해 주세요."],
@@ -31,7 +34,8 @@ export default function Privacy() {
         <p>{retention}</p>
       </Section>
       <Section title="서비스 운영과 국외 처리">
-        <p>Google LLC의 Google Cloud와 Firebase를 이용해 게임 서버를 운영하고 진행 정보를 저장합니다. 게임 접속과 저장 시 계정 식별자, 진행 및 소셜 활동 기록이 HTTPS를 통해 싱가포르 서버로 전송됩니다. 계정 연결과 결제에는 Google 계정 및 Google Play 서비스를 이용합니다.</p>
+        <p>Google LLC의 Google Cloud와 Firebase를 이용해 게임 서버를 운영하고 진행 정보를 저장합니다. 게임 접속과 저장 시 계정 식별자, 진행 및 소셜 활동 기록이 HTTPS를 통해 싱가포르 서버로 전송됩니다. Android의 계정 연결과 결제에는 Google 계정과 Google Play를, iPhone에서는 Apple로 로그인과 App Store를 이용합니다.</p>
+        <p>Apple 서비스의 개인정보 처리에 관한 내용은 <a className="underline" href="https://www.apple.com/kr/legal/privacy/">Apple 개인정보 처리방침</a>을 참고해 주세요.</p>
         <p>관련 문의는 아래 이메일 또는 <a className="underline" href="https://firebase.google.com/support/privacy">Firebase 개인정보 보호 지원</a>을 이용해 주세요. 국외 처리에 관한 문의와 처리 정지를 요청할 수 있으며 서버 저장이 중단되면 온라인 기능 이용이 제한될 수 있습니다.</p>
       </Section>
       <Section title="내 정보에 관한 권리">
