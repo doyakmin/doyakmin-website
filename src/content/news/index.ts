@@ -11,8 +11,10 @@ import { privacyPolicy } from './privacy-policy';
 import { termsOfService } from './terms-of-service';
 import { unPeaceFestival20251025 } from './un-peace-festival-2025-10-25';
 import { winnerAnnouncement20251109 } from './winner-announcement-2025-11-09';
+import { winnerAnnouncement2026 } from './winner-announcement-2026';
 
 export const allNewsPosts = [
+  winnerAnnouncement2026,
   buildingScoreRanking2026,
   officialRelease2026,
   winnerAnnouncement20251109,
